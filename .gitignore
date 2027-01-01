@@ -1,0 +1,10 @@
+/target
+/dist
+*.pdf
+*.jkp
+*.jkd
+*.JKD
+*.mdb
+*.MDB
+.DS_Store
+Thumbs.db

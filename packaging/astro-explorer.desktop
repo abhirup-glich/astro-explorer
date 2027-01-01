@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Astro Explorer
+GenericName=Vedic Astrology Suite
+Comment=100% Offline Vedic Astrology, Kundali, Dashas, Matchmaking, Varshaphala, PDF & .JKP
+Exec=astro-explorer
+Icon=astro-explorer
+Terminal=false
+Type=Application
+Categories=Education;Science;Utility;
+Keywords=astrology;vedic;kundali;horoscope;jyotish;dasha;panchang;
+StartupWMClass=Astro Explorer

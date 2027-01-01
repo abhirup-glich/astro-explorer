@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="18" y="18" width="476" height="476" rx="95" fill="#180d06" stroke="#d96b18" stroke-width="7"/>
+  <rect x="28" y="28" width="456" height="456" rx="86" fill="#1f1209" stroke="#f2b705" stroke-width="3.5"/>
+  <circle cx="256" cy="256" r="192" fill="#361d0c" stroke="#f2b705" stroke-width="5.5"/>
+  <circle cx="256" cy="256" r="159" fill="#2c180a" stroke="#d96b18" stroke-width="4"/>
+  <line x1="256.0" y1="97.0" x2="256.0" y2="64.0" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="301.4" cy="86.5" r="5" fill="#fcd456"/>
+  <line x1="335.5" y1="118.3" x2="352.0" y2="89.7" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="380.1" cy="131.9" r="5" fill="#fcd456"/>
+  <line x1="393.7" y1="176.5" x2="422.3" y2="160.0" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="425.5" cy="210.6" r="5" fill="#fcd456"/>
+  <line x1="415.0" y1="256.0" x2="448.0" y2="256.0" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="425.5" cy="301.4" r="5" fill="#fcd456"/>
+  <line x1="393.7" y1="335.5" x2="422.3" y2="352.0" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="380.1" cy="380.1" r="5" fill="#fcd456"/>
+  <line x1="335.5" y1="393.7" x2="352.0" y2="422.3" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="301.4" cy="425.5" r="5" fill="#fcd456"/>
+  <line x1="256.0" y1="415.0" x2="256.0" y2="448.0" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="210.6" cy="425.5" r="5" fill="#fcd456"/>
+  <line x1="176.5" y1="393.7" x2="160.0" y2="422.3" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="131.9" cy="380.1" r="5" fill="#fcd456"/>
+  <line x1="118.3" y1="335.5" x2="89.7" y2="352.0" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="86.5" cy="301.4" r="5" fill="#fcd456"/>
+  <line x1="97.0" y1="256.0" x2="64.0" y2="256.0" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="86.5" cy="210.6" r="5" fill="#fcd456"/>
+  <line x1="118.3" y1="176.5" x2="89.7" y2="160.0" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="131.9" cy="131.9" r="5" fill="#fcd456"/>
+  <line x1="176.5" y1="118.3" x2="160.0" y2="89.7" stroke="#f2b705" stroke-width="3"/>
+  <circle cx="210.6" cy="86.5" r="5" fill="#fcd456"/>
+  <polygon points="246.1,199.9 256.0,108.0 265.9,199.9" fill="#f2b705"/>
+  <polygon points="275.5,202.4 318.5,147.7 292.6,212.3" fill="#d96b18"/>
+  <polygon points="299.7,219.4 384.2,182.0 309.6,236.5" fill="#f2b705"/>
+  <polygon points="312.1,246.1 381.0,256.0 312.1,265.9" fill="#d96b18"/>
+  <polygon points="309.6,275.5 384.2,330.0 299.7,292.6" fill="#f2b705"/>
+  <polygon points="292.6,299.7 318.5,364.3 275.5,309.6" fill="#d96b18"/>
+  <polygon points="265.9,312.1 256.0,404.0 246.1,312.1" fill="#f2b705"/>
+  <polygon points="236.5,309.6 193.5,364.3 219.4,299.7" fill="#d96b18"/>
+  <polygon points="212.3,292.6 127.8,330.0 202.4,275.5" fill="#f2b705"/>
+  <polygon points="199.9,265.9 131.0,256.0 199.9,246.1" fill="#d96b18"/>
+  <polygon points="202.4,236.5 127.8,182.0 212.3,219.4" fill="#f2b705"/>
+  <polygon points="219.4,212.3 193.5,147.7 236.5,202.4" fill="#d96b18"/>
+  <polygon points="256,148 364,256 256,364 148,256" fill="#26160a" stroke="#fce084" stroke-width="4"/>
+  <rect x="180" y="180" width="152" height="152" fill="none" stroke="#d96b18" stroke-width="3.2"/>
+  <line x1="180" y1="180" x2="332" y2="332" stroke="#f2b705" stroke-width="2" stroke-opacity="0.82"/>
+  <line x1="332" y1="180" x2="180" y2="332" stroke="#f2b705" stroke-width="2" stroke-opacity="0.82"/>
+  <circle cx="256" cy="256" r="42" fill="#d96b18"/>
+  <circle cx="256" cy="256" r="33" fill="#f2b705"/>
+  <circle cx="256" cy="256" r="23" fill="#ffec98"/>
+  <polygon points="256,237 261,251 275,256 261,261 256,275 251,261 237,256 251,251" fill="#261409"/>
+  <circle cx="256" cy="256" r="4" fill="#fff6c8"/>
+</svg>

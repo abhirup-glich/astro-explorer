@@ -1,0 +1,86 @@
+name: Build Cross-Platform Installers
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux GUI dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libgtk-3-dev libgl1-mesa-dev libwayland-dev
+      - run: cargo test
+      - run: cargo build --release
+      - run: chmod +x packaging/build_installer.sh && ./packaging/build_installer.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astro-explorer-linux
+          path: dist/*
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Install NSIS
+        run: choco install nsis -y
+      - run: cargo test
+      - name: Build Windows zip and Setup.exe
+        shell: pwsh
+        run: ./packaging/windows/build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astro-explorer-windows
+          path: dist/*
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - name: Build macOS .app and .dmg
+        run: chmod +x packaging/macos/build_macos.sh && ./packaging/macos/build_macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astro-explorer-macos
+          path: dist/*
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+      - name: Install cargo-apk
+        run: cargo install --locked cargo-apk
+      - name: Setup Android NDK
+        id: setup-ndk
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r26d
+      - name: Build Android universal APK (arm64 + x86_64 for phones & Chromebooks)
+        env:
+          ANDROID_NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+        run: chmod +x packaging/android/build_apk.sh && ./packaging/android/build_apk.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astro-explorer-android
+          path: dist/*.apk

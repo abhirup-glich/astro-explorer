@@ -1,0 +1,46 @@
+[package]
+name = "horoexplorer-rs"
+version = "5.0.0"
+edition = "2021"
+description = "Cross-platform offline Vedic astrology suite in Rust (Linux, Windows, macOS, Android)"
+
+[lib]
+name = "astro_explorer"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "horoexplorer-rs"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "webp"] }
+
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "android"))))'.dependencies]
+eframe = { version = "0.29", default-features = false, features = ["x11", "wayland"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts", "android-native-activity"] }
+winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }
+android-activity = { version = "0.6", features = ["native-activity"] }
+
+[package.metadata.android]
+package = "org.astroexplorer.app"
+label = "Astro Explorer"
+apk_name = "AstroExplorer-5.0.0"
+icon = "@mipmap/ic_launcher"
+res = "packaging/android/res"
+build_targets = ["aarch64-linux-android", "x86_64-linux-android"]
+
+[package.metadata.android.sdk]
+min_sdk_version = 24
+target_sdk_version = 34
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.READ_EXTERNAL_STORAGE"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.WRITE_EXTERNAL_STORAGE"
