@@ -25,15 +25,33 @@ try {
     Compress-Archive -Path "$Stage\*" -DestinationPath $ZipPath
     Write-Host "Built portable zip: $ZipPath"
 
+    $MakensisPath = $null
     $Makensis = Get-Command makensis -ErrorAction SilentlyContinue
     if ($Makensis) {
+        $MakensisPath = $Makensis.Source
+    } else {
+        foreach ($candidate in @(
+            "C:\Program Files (x86)\NSIS\makensis.exe",
+            "C:\Program Files\NSIS\makensis.exe",
+            "$env:ProgramData\chocolatey\bin\makensis.exe"
+        )) {
+            if (Test-Path $candidate) {
+                $MakensisPath = $candidate
+                break
+            }
+        }
+    }
+    if ($MakensisPath) {
         $Nsi = Join-Path $PSScriptRoot "astro-explorer.nsi"
         $NsiTemp = Join-Path $Stage "setup.nsi"
         (Get-Content $Nsi -Raw).Replace("x86_64-pc-windows-gnu", "x86_64-pc-windows-msvc") | Set-Content $NsiTemp
-        & $Makensis.Source $NsiTemp
+        Write-Host "Running NSIS: $MakensisPath $NsiTemp"
+        & $MakensisPath $NsiTemp
+        if ($LASTEXITCODE -ne 0) { throw "makensis failed with exit code $LASTEXITCODE" }
         Write-Host "Built NSIS installer in $Dist"
     } else {
-        Write-Host "Note: install NSIS (winget install NSIS.NSIS) to also generate Setup.exe."
+        Write-Error "makensis.exe not found; install NSIS (choco install nsis -y)"
+        exit 1
     }
 } finally {
     Pop-Location
