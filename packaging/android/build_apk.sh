@@ -23,6 +23,19 @@ echo "ANDROID_NDK_ROOT=${ANDROID_NDK_ROOT:-unset}"
 echo "JAVA_HOME=${JAVA_HOME:-unset}"
 
 rustup target add aarch64-linux-android x86_64-linux-android
+
+# Generate ephemeral release keystore for signing if not provided via CI secrets
+mkdir -p "${ROOT}/target"
+KS="${ROOT}/target/astro-release.keystore"
+if [[ ! -f "${KS}" ]]; then
+  keytool -genkeypair -v -keystore "${KS}" -storepass "${ASTRO_KS_PASS:-astroexplorer}" \
+    -alias astrokey -keypass "${ASTRO_KS_PASS:-astroexplorer}" \
+    -keyalg RSA -keysize 2048 -validity 10000 \
+    -dname "CN=Astro Explorer, O=Astro Explorer, C=IN"
+fi
+export CARGO_APK_RELEASE_KEYSTORE="${KS}"
+export CARGO_APK_RELEASE_KEYSTORE_PASSWORD="${ASTRO_KS_PASS:-astroexplorer}"
+
 cargo apk build --release --lib
 
 mkdir -p "${DIST}"

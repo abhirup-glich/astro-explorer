@@ -305,7 +305,7 @@ fn qa_pdf_page_selection() {
 
 #[test]
 fn qa_astrologer_photo_and_details_exports() {
-    let icon_path = "/home/abhirup/Website Projects/crack/horoexplorer-rs/assets/icon_256.png";
+    let icon_path = concat!(env!("CARGO_MANIFEST_DIR"), "/assets/icon_256.png");
     let c = sample_chart(AyanamshaType::Lahiri, true, HouseSystem::WholeSign);
     let mut cfg = AppConfig::default();
     cfg.report.display_name = "Pt. Rajesh Sharma".into();
